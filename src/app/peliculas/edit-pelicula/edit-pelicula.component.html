@@ -1,0 +1,11 @@
+<h2>Edit Movie</h2>
+
+<app-pelicula-form
+  [peliculaModel]="movie"
+  (peliculaEmitter)="saveChanges($event)"
+  [selectedGenders]="selectedGenders"
+  [notSelectedGenders]="notSelectedGenders"
+  [selectedCines]="selectedCines"
+  [notSelectedCines]="notSelectedCines"
+  [actorsMovieSelected]="actorsMovieSelected"
+></app-pelicula-form>

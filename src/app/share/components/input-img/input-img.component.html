@@ -1,0 +1,23 @@
+<h4>{{ title() }}</h4>
+
+<div>
+  <button type="button" mat-raised-button (click)="loadFile.click()">
+    Select Image
+  </button>
+  <input
+    type="file"
+    hidden
+    #loadFile
+    accept="image/*"
+    (change)="imageChange($event)"
+  />
+</div>
+
+<div>
+  @if(imageBase64){
+  <img [src]="imageBase64" alt="image base 64" width="169" height="250" />
+  <p>{{ fileName }}</p>
+  }@else if(internalImage){
+  <img [src]="internalImage" alt="image base 64" width="169" height="250" />
+  }
+</div>

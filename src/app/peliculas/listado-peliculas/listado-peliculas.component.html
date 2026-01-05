@@ -1,0 +1,30 @@
+<app-generic-list [listado]="peliculas()">
+  <ng-container vacio>
+    <span style="color: red">No hay peliculas para mostrar</span>
+  </ng-container>
+  <ng-container contenido>
+    <div class="peliculas-contenedor">
+      @for (pelicula of peliculas(); track $index) {
+      <div class="pelicula-contenedor">
+        <a>
+          @if(pelicula.poster){
+          <img [src]="pelicula.poster" width="169" height="250" />
+          }@else {
+          <img src="default.jpg" alt="default image" width="169" height="250" />
+          }
+        </a>
+
+        <p>
+          <a>
+            {{ pelicula.title }}
+          </a>
+        </p>
+        <div>
+          <a mat-flat-button>Edit</a>
+          <button mat-flat-button type="button" class="warn">Delete</button>
+        </div>
+      </div>
+      }
+    </div>
+  </ng-container>
+</app-generic-list>

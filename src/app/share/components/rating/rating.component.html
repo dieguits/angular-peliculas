@@ -1,0 +1,9 @@
+@for (start of maxRating; track $index) {
+<mat-icon
+  (mouseenter)="manageMouseEnter($index)"
+  (mouseleave)="manageMouseLeave()"
+  [ngClass]="{ iluminated: ratingSelected > $index }"
+  (click)="starClick($index)"
+  >star</mat-icon
+>
+}

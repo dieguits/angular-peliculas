@@ -1,0 +1,66 @@
+<div class="contenedor">
+  <p>El parrafo que tenemos aca seria bueno que pasara algo</p>
+  <div class="element">
+    diego
+    <p class="inset-test">De todas las coasa que tenemos aca vamos a probar</p>
+    <h5>Testing Component {{ 456 | calculate : 9 : 8 }}</h5>
+  </div>
+</div>
+
+<div>
+  <button mat-flat-button (click)="start()">Start</button>
+  {{ incrementalValue }}
+  <button mat-flat-button (click)="stop()">Stop</button>
+</div>
+<div>
+  <button mat-flat-button (click)="clear()">Clear</button>
+</div>
+
+<!-- @let items = gender$ | async;
+<div>
+  @if(items){
+  {{ items.name }}
+  }
+</div> -->
+
+@for (item of gender$ | async; track i; let i = $index) {
+<p>{{ i }} - {{ item.name }}</p>
+}
+<br />
+
+@let items = gender$ | async;
+<div>
+  @for (item of items; track $index) {
+  <h6>Aca tenemos cada item</h6>
+  <p>{{ item.id }} - {{ item.name }}</p>
+  }
+</div>
+
+<div>
+  <p>Lets do projection</p>
+  <app-projection>
+    <div ngProjectAs="[slot='title']">
+      <h1>This is the title we are going to provide</h1>
+      <h3>Here the subtitle</h3>
+    </div>
+    <div slot="body">
+      <p>Here we are going to organize the body text</p>
+    </div>
+  </app-projection>
+</div>
+
+<div>
+  <div style="margin-bottom: 1rem">
+    <button (click)="removeUser()">Remove User</button>
+  </div>
+  @for (user of users(); track user) {
+  <div>{{ user.id }} - {{ user.name }}</div>
+  }
+</div>
+
+<br />
+
+<div>
+  <app-small-task></app-small-task>
+  <p>Sharing Value Signal {{ sharedService.signalValue }}</p>
+</div>

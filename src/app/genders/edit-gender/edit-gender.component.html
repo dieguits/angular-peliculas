@@ -1,0 +1,6 @@
+<p>El id del genero a editar es: {{ id() }}</p>
+
+<app-gender-form
+  [genderModel]="genderModel"
+  (genderFormEmitter)="saveChanges($event)"
+></app-gender-form>

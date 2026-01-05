@@ -1,0 +1,14 @@
+.contenedor {
+  background-color: yellow;
+  padding-bottom: 10px;
+
+  .element {
+    background-color: lightblue;
+    inset: 10px 30%;
+
+    .inset-test {
+      inset: 50% 10%;
+      color: red;
+    }
+  }
+}

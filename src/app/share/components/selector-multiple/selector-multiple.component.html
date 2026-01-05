@@ -1,0 +1,20 @@
+<div class="container">
+  <ul>
+    @for (element of notSelectedValues(); track $index) {
+    <li (click)="selectElement(element, $index)">{{ element.value }}</li>
+    }
+  </ul>
+
+  <div class="div-buttons">
+    <button (click)="selectAll()">>></button>
+    <button (click)="unSelectAll()"><<</button>
+  </div>
+
+  <ul>
+    @for (element of selectedValues(); track $index) {
+    <li (click)="unSelectElement(element, $index)">
+      {{ element.value }}
+    </li>
+    }
+  </ul>
+</div>

@@ -1,0 +1,10 @@
+<h2>Create Movie</h2>
+
+<app-pelicula-form
+  (peliculaEmitter)="saveChanges($event)"
+  [selectedGenders]="selectedGenders"
+  [notSelectedGenders]="notSelectedGenders"
+  [selectedCines]="selectedCines"
+  [notSelectedCines]="notSelectedCines"
+  [actorsMovieSelected]="actorsMovieSelected"
+></app-pelicula-form>

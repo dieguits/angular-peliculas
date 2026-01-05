@@ -1,0 +1,21 @@
+<form (submit)="saveChanges()" [formGroup]="form">
+  <mat-form-field appearance="outline">
+    <mat-label>Name</mat-label>
+    <input matInput [formControl]="form.controls.name" />
+    <mat-error>{{ getErrorValue("name") }}</mat-error>
+  </mat-form-field>
+
+  <h4>Select cine address</h4>
+
+  <app-map
+    (coordenadaSelected)="coordenadaSelected($event)"
+    [initCoordenadas]="initCoordenadas"
+  ></app-map>
+
+  <div class="button-container">
+    <button type="submit" mat-flat-button [disabled]="form.invalid">
+      Save Changes
+    </button>
+    <a mat-stroked-button routerLink="/cines">Cancel</a>
+  </div>
+</form>
