@@ -6,7 +6,7 @@ import { MyDirectiveDirective } from '../../testing/my-directive.directive';
 
 @Component({
   selector: 'app-actors-index',
-  imports: [RouterLink, MatButtonModule, MyPipePipe, MyDirectiveDirective],
+  imports: [RouterLink, MatButtonModule, MyPipePipe],
   templateUrl: './actors-index.component.html',
   styleUrl: './actors-index.component.scss',
 })

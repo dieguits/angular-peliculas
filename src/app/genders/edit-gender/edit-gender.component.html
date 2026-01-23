@@ -1,6 +1,11 @@
-<p>El id del genero a editar es: {{ id() }}</p>
+<h2>El id del genero a editar es: {{ id() }}</h2>
 
+@if(genderModel){
+<app-show-errors [errors]="errors"></app-show-errors>
 <app-gender-form
   [genderModel]="genderModel"
   (genderFormEmitter)="saveChanges($event)"
 ></app-gender-form>
+}@else{
+<app-loading />
+}

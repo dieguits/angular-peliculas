@@ -19,14 +19,14 @@ export class CreateGendersComponent {
   public errors: string[] = [];
 
   constructor() {
-    this.genderService.getAll().subscribe({
-      next: (resp) => {
-        console.log(resp);
-      },
-      error: (err) => {
-        console.log('the error hapenning =>> ', err);
-      },
-    });
+    // this.genderService.getAll().subscribe({
+    //   next: (resp) => {
+    //     console.log(resp);
+    //   },
+    //   error: (err) => {
+    //     console.log('the error hapenning =>> ', err);
+    //   },
+    // });
   }
 
   public saveChanges(gender: GenderCreation) {

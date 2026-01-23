@@ -27,12 +27,31 @@
           <a routerLink="/genders/edit/{{ element.id }}" mat-flat-button
             >Edit</a
           >
-          <button mat-flat-button class="warn">Delete</button>
+          <button
+            mat-flat-button
+            class="warn"
+            [swal]="{
+              title: 'Confirmation',
+              text: 'Do you want to delete this gender?',
+              showCancelButton: true
+            }"
+            (confirm)="deleteGenderById(element.id)"
+          >
+            Delete
+          </button>
         </td>
       </ng-container>
 
       <tr mat-header-row *matHeaderRowDef="columnsToShow"></tr>
       <tr mat-row *matRowDef="let row; columns: columnsToShow"></tr>
     </table>
+
+    <mat-paginator
+      showFirstLastButtons
+      [length]="totalRegistries"
+      [pageIndex]="pagination.page - 1"
+      [pageSize]="pagination.recordsPerPage"
+      (page)="updatePagination($event)"
+    ></mat-paginator>
   </ng-container>
 </app-generic-list>
